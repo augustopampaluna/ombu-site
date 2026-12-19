@@ -3,8 +3,8 @@ const SITE_CONTENT = {
   artists: [
     {
       name: "AGOSTO",
-      setup: "CDJs + Hybrid",
-      bio: "Raw, industrial, dark and hypnotic techno. Original productions in DJ and hybrid sets, with synthesizers, samplers and live elements.",
+      setup: "Eurorack modular + Hybrid",
+      bio: "Raw, industrial, dark and hypnotic techno. Original productions performed live on Eurorack modular and hybrid setups, with samplers and other live elements.",
       photo: "assets/artists/agosto.jpg",
       links: {
         instagram: "https://www.instagram.com/agostosound/",
