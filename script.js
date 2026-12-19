@@ -3,38 +3,42 @@ const SITE_CONTENT = {
   artists: [
     {
       name: "AGOSTO",
-      bio: "",
+      setup: "CDJs + Hybrid",
+      bio: "Raw, industrial, dark and hypnotic techno. Original productions in DJ and hybrid sets, with synthesizers, samplers and live elements.",
       photo: "assets/artists/agosto.jpg",
       links: {
-        instagram: "",
-        soundcloud: ""
+        instagram: "https://www.instagram.com/agostosound/",
+        soundcloud: "https://soundcloud.com/agostosound"
       }
     },
     {
       name: "ALDANIA",
-      bio: "",
+      setup: "CDJs",
+      bio: "From psytrance roots to fast, hypnotic and groovy techno at 138\u2013145 BPM, fusing hard groove and tribal influences with dark, organic textures.",
       photo: "assets/artists/aldania.jpg",
       links: {
         instagram: "",
-        soundcloud: ""
+        soundcloud: "https://soundcloud.com/aldania-vc"
       }
     },
     {
       name: "ANGLE",
-      bio: "",
+      setup: "Live hardware",
+      bio: "Live hardware sets that blend the raw energy of hardgroove with Detroit techno, shaped in the Buenos Aires underground.",
       photo: "assets/artists/angle.jpg",
       links: {
         instagram: "",
-        soundcloud: ""
+        soundcloud: "https://soundcloud.com/2the_angle"
       }
     },
     {
       name: "BORIS",
-      bio: "",
+      setup: "Eurorack modular",
+      bio: "From C\u00f3rdoba, Argentina. Found his sound in Amsterdam through Eurorack modular synthesis: raw, energetic and delirious techno.",
       photo: "assets/artists/boris.jpg",
       links: {
         instagram: "",
-        soundcloud: ""
+        soundcloud: "https://soundcloud.com/boris-cugat"
       }
     }
   ],
@@ -154,6 +158,13 @@ const renderArtists = () => {
     title.textContent = artist.name;
 
     article.append(media, title);
+
+    if (artist.setup) {
+      const setup = document.createElement("p");
+      setup.className = "artist-setup";
+      setup.textContent = artist.setup;
+      article.append(setup);
+    }
 
     if (artist.bio) {
       const bio = document.createElement("p");

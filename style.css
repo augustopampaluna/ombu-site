@@ -456,6 +456,16 @@ h2 {
   text-transform: uppercase;
 }
 
+.artist .artist-setup {
+  min-height: 0;
+  margin-bottom: 0.6rem;
+  color: var(--color-accent);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .artist p {
   min-height: 3.2em;
   margin-bottom: var(--space-sm);
