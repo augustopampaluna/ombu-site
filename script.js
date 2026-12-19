@@ -77,17 +77,15 @@ const SITE_CONTENT = {
   social: {
     instagram: "https://www.instagram.com/ombu.collective/",
     soundcloud: "https://soundcloud.com/ombu-collective",
-    youtube: "https://www.youtube.com/@OMBUCollective",
-    tiktok: "https://www.tiktok.com/@ombu.collective"
+    youtube: "https://www.youtube.com/@OMBUCollective"
   },
-  contactEmail: ""
+  contactEmail: "ombu.collective@gmail.com"
 };
 
 const LABELS = {
   instagram: "Instagram",
   soundcloud: "SoundCloud",
-  youtube: "YouTube",
-  tiktok: "TikTok"
+  youtube: "YouTube"
 };
 
 const isKnownUrl = (value) => {
