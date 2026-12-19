@@ -24,6 +24,8 @@
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="preload" href="style.css" as="style">
     <link rel="stylesheet" href="style.css">
+    <script src="https://w.soundcloud.com/player/api.js" defer></script>
+    <script src="https://widget.mixcloud.com/media/js/widgetApi.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -37,6 +39,7 @@
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#artists">Artists</a></li>
+          <li><a href="#sets">Sets</a></li>
           <li><a href="#media">Media</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -80,8 +83,17 @@
         <div class="artist-grid" data-artists aria-live="polite"></div>
       </section>
 
-      <section class="media section-shell" id="media" aria-labelledby="media-title">
+      <section class="sets section-shell" id="sets" aria-labelledby="sets-title">
         <div class="section-index" aria-hidden="true">03</div>
+        <div class="section-heading reveal">
+          <p class="section-kicker">Sets / Listen</p>
+          <h2 id="sets-title">Music as something existing in the moment.</h2>
+        </div>
+        <div class="set-grid" data-sets aria-live="polite"></div>
+      </section>
+
+      <section class="media section-shell" id="media" aria-labelledby="media-title">
+        <div class="section-index" aria-hidden="true">04</div>
         <div class="section-heading reveal">
           <p class="section-kicker">Media / Photos</p>
           <h2 id="media-title">Machines breathe into bodies.</h2>
@@ -90,7 +102,7 @@
       </section>
 
       <section class="listen section-shell" id="listen" aria-labelledby="listen-title">
-        <div class="section-index" aria-hidden="true">04</div>
+        <div class="section-index" aria-hidden="true">05</div>
         <div class="section-heading reveal">
           <p class="section-kicker">Listen / Follow</p>
           <h2 id="listen-title">Find OMBU elsewhere.</h2>
@@ -116,5 +128,32 @@
       <div class="footer-links" data-footer-links></div>
       <p>&copy; 2026 OMBU</p>
     </footer>
+    <div class="player-shell" id="player" data-player hidden aria-live="polite">
+      <div class="player-ui">
+        <img class="player-artwork" data-player-artwork alt="" aria-hidden="true">
+        <button class="player-toggle" type="button" data-player-toggle aria-label="Play current set" aria-pressed="false">&#9654;</button>
+        <div class="player-meta">
+          <p class="player-kicker">Now playing</p>
+          <p class="player-title" data-player-title></p>
+        </div>
+        <div class="player-timing" aria-live="off">
+          <span data-player-current>0:00</span>
+          <span aria-hidden="true">/</span>
+          <span data-player-duration>0:00</span>
+        </div>
+        <div class="player-progress" data-player-progress role="slider" tabindex="0" aria-label="Set progress" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+          <span class="player-progress-fill"></span>
+          <span class="player-progress-knob"></span>
+        </div>
+        <a class="player-source" data-player-source target="_blank" rel="noopener noreferrer">via SoundCloud</a>
+        <button class="player-icon-button" type="button" data-player-close aria-label="Close player">&times;</button>
+      </div>
+      <div class="player-frame" data-player-frame="soundcloud" aria-hidden="true">
+        <iframe title="SoundCloud playback controller" tabindex="-1" allow="autoplay"></iframe>
+      </div>
+      <div class="player-frame" data-player-frame="mixcloud" aria-hidden="true">
+        <iframe title="Mixcloud playback controller" tabindex="-1" allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
   </body>
 </html>
