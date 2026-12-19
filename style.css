@@ -511,24 +511,19 @@ h2 {
   border: 1px solid var(--color-line);
 }
 
-.media-item:nth-child(1),
-.media-item:nth-child(6) {
+.media-item:nth-child(1) {
   grid-column: span 7;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 7 / 6.25;
 }
 
-.media-item:nth-child(2),
-.media-item:nth-child(5) {
+.media-item:nth-child(2) {
   grid-column: span 5;
   aspect-ratio: 4 / 5;
 }
 
-.media-item:nth-child(3),
-.media-item:nth-child(4),
-.media-item:nth-child(7),
-.media-item:nth-child(8) {
-  grid-column: span 3;
-  aspect-ratio: 1;
+.media-item:nth-child(n + 3) {
+  grid-column: span 4;
+  aspect-ratio: 4 / 5;
 }
 
 .media-item::after {

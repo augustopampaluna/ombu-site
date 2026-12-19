@@ -69,14 +69,11 @@ const SITE_CONTENT = {
     }
   ],
   media: [
-    "assets/photos/photo-01.jpg",
-    "assets/photos/photo-02.jpg",
-    "assets/photos/photo-03.jpg",
-    "assets/photos/photo-04.jpg",
-    "assets/photos/photo-05.jpg",
-    "assets/photos/photo-06.jpg",
-    "assets/photos/photo-07.jpg",
-    "assets/photos/photo-08.jpg"
+    { src: "assets/photos/photo-01.jpg", alt: "Crowd at Rave in the Park" },
+    { src: "assets/photos/photo-02.jpg", alt: "AGOSTO and ANGLE playing on CDJs under a tent" },
+    { src: "assets/photos/photo-03.jpg", alt: "ALDANIA playing on CDJs" },
+    { src: "assets/photos/photo-04.jpg", alt: "BORIS playing live on his Eurorack modular system" },
+    { src: "assets/photos/photo-05.jpg", alt: "ANGLE's live hardware setup" }
   ],
   social: {
     instagram: "https://www.instagram.com/ombu.collective/",
@@ -191,10 +188,10 @@ const renderMedia = () => {
 
   const fragment = document.createDocumentFragment();
 
-  SITE_CONTENT.media.forEach((src, index) => {
+  SITE_CONTENT.media.forEach(({ src, alt }) => {
     const figure = document.createElement("figure");
     figure.className = "media-item reveal";
-        figure.append(createImage(src, `OMBU photobooth portrait ${index + 1}`));
+        figure.append(createImage(src, alt));
     fragment.append(figure);
   });
 
