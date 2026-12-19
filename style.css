@@ -139,9 +139,7 @@ button:focus-visible {
 }
 
 .nav-logo {
-  display: grid;
-  grid-template-columns: repeat(2, min-content);
-  column-gap: 0.08em;
+  display: block;
   width: max-content;
   font-size: 1.1rem;
   font-weight: 900;
@@ -149,8 +147,10 @@ button:focus-visible {
   letter-spacing: 0;
 }
 
-.nav-logo span {
+.nav-logo img {
   display: block;
+  width: auto;
+  height: 2.4rem;
 }
 
 .nav-links {
@@ -256,6 +256,7 @@ h2 {
 }
 
 .hero {
+  isolation: isolate;
   display: grid;
   min-height: 100svh;
   align-items: end;
@@ -275,7 +276,8 @@ h2 {
   background:
     linear-gradient(110deg, transparent 0 36%, rgba(167, 87, 63, 0.12) 36% 36.4%, transparent 36.4%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 14px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 22px);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 22px),
+    url("assets/textures/hero-desktop.webp") center / cover no-repeat;
 }
 
 .hero-inner {
@@ -293,8 +295,13 @@ h2 {
   text-transform: uppercase;
 }
 
-.hero-title span {
+.hero-title img {
   display: block;
+  width: auto;
+  height: clamp(14rem, 62svh, 40rem);
+  max-width: 80vw;
+  object-fit: contain;
+  filter: drop-shadow(0.6rem 0.6rem 0 rgba(0, 0, 0, 0.85));
 }
 
 .hero-subtitle {
@@ -339,6 +346,8 @@ h2 {
 }
 
 .about {
+  position: relative;
+  isolation: isolate;
   display: grid;
   min-height: 80svh;
   align-items: center;
@@ -561,9 +570,19 @@ a.listen-link:hover {
 .texture-contact {
   inset: 0;
   z-index: -1;
+  opacity: 0.55;
   background:
-    linear-gradient(90deg, rgba(182, 197, 108, 0.1), transparent 26%),
-    repeating-linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 12px);
+    linear-gradient(180deg, var(--color-void), transparent 30%, transparent 70%, var(--color-void)),
+    url("assets/textures/texture-perforated.webp") center / cover no-repeat;
+}
+
+.texture-about {
+  inset: 0;
+  z-index: -1;
+  opacity: 0.32;
+  background:
+    linear-gradient(180deg, var(--color-void), transparent 25%, transparent 75%, var(--color-void)),
+    url("assets/textures/texture-manifesto.webp") center / cover no-repeat;
 }
 
 .contact-panel h2 {
@@ -647,6 +666,14 @@ a.listen-link:hover {
 }
 
 @media (max-width: 640px) {
+  .texture-hero {
+    background-image:
+      linear-gradient(110deg, transparent 0 36%, rgba(167, 87, 63, 0.12) 36% 36.4%, transparent 36.4%),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 22px),
+      url("assets/textures/hero-mobile.webp");
+  }
+
   :root {
     --header-height: 5.35rem;
   }
