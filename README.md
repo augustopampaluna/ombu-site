@@ -1,6 +1,6 @@
 # OMBU Collective static site
 
-Single-page static website for OMBU Collective, an Amsterdam-based live techno collective.
+Single-page static website for OMBU Collective, an Amsterdam-based techno collective.
 
 The public page is intentionally small: HTML, CSS, and vanilla JavaScript only. There is no CMS, backend, database, shop, newsletter, or build pipeline.
 
@@ -48,7 +48,7 @@ python -m http.server 8000
 Place final assets in these locations:
 
 - Logo SVG: `assets/logo/ombu-logo-white.svg` (dark backgrounds) and `assets/logo/ombu-logo-black.svg` (light backgrounds). Masters: Drive > OMBU > IMAGENES > Editable logo.
-- Artist photos (4:5, 1000x1250): `assets/artists/agosto.jpg`, `aldi.jpg`, `angel.jpg`, `boris.jpg`. Source: Drive > IMAGENES > Photobooth.
+- Artist photos (4:5, 1000x1250): `assets/artists/agosto.jpg`, `aldania.jpg`, `angle.jpg`, `boris.jpg`. Source: Drive > IMAGENES > Photobooth.
 - Media photos: `assets/photos/photo-01.jpg` through `photo-08.jpg` (photobooth frames, temporary until live photos exist).
 - Textures (WebP): `assets/textures/` — hero desktop/mobile, about and contact backgrounds. Source: Drive > IMAGENES > preseleccion iscan.
 - Icons: `assets/icons/favicon.svg`, `icon-32.png`, `icon-512.png`, `apple-touch-icon.png`
@@ -68,22 +68,16 @@ Most content that will change is centralized in `script.js`:
 - Media photo paths
 - About bio
 
-Unknown public information is intentionally marked as `[TBD]`. Do not replace placeholders until the real content is confirmed.
+Unknown public information is left empty (`""`). Empty bios, links and the contact email are not rendered on the page.
 
-The short about text currently appears in `index.html` as:
-
-```text
-[TBD - OMBU COLLECTIVE BIO]
-```
-
-Replace it with the final 60 to 120 word collective bio when ready.
+The About text is `aboutBio` in `script.js` (currently the OMBÚ manifesto line used on Instagram).
 
 ## SEO
 
 Prepared metadata:
 
-- Title: `OMBU Collective - Live Techno Amsterdam`
-- Description: `OMBU Collective is an Amsterdam-based live techno collective.`
+- Title: `OMBU Collective - Techno Collective, Amsterdam`
+- Description: `OMBU Collective is an Amsterdam-based techno collective.`
 - Canonical URL: `https://ombucollective.com/`
 - OpenGraph and Twitter image path: `assets/og-image.jpg`
 - `robots.txt`
