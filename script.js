@@ -13,7 +13,7 @@ const SITE_CONTENT = {
     },
     {
       name: "ALDANIA",
-      setup: "CDJs",
+      setup: "DJ · Producer",
       bio: "From psytrance roots to fast, hypnotic and groovy techno at 138\u2013145 BPM, fusing hard groove and tribal influences with dark, organic textures.",
       photo: "assets/artists/aldania.jpg",
       links: {
