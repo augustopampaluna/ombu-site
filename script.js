@@ -38,6 +38,32 @@ const SITE_CONTENT = {
       }
     }
   ],
+  sets: [
+    {
+      artist: "AGOSTO",
+      title: "RT002 - Raw Techno DJ Set",
+      url: "https://www.mixcloud.com/agostosound/rt002-raw-techno-dj-set/",
+      artwork: "assets/artists/agosto.jpg"
+    },
+    {
+      artist: "ALDANIA",
+      title: "Techstratosferico",
+      url: "https://soundcloud.com/aldania-vc/techstratosferico",
+      artwork: "assets/artists/aldania.jpg"
+    },
+    {
+      artist: "ANGLE",
+      title: "Live Set 1",
+      url: "https://soundcloud.com/2the_angle/live-set-1",
+      artwork: "assets/artists/angle.jpg"
+    },
+    {
+      artist: "BORIS",
+      title: "Set Uno",
+      url: "https://soundcloud.com/boris-cugat/set-uno",
+      artwork: "assets/artists/boris.jpg"
+    }
+  ],
   media: [
     "assets/photos/photo-01.jpg",
     "assets/photos/photo-02.jpg",
@@ -198,6 +224,328 @@ const renderAbout = () => {
   if (about) about.textContent = SITE_CONTENT.aboutBio;
 };
 
+const playbackProvider = (url) => (/mixcloud\.com/i.test(url || "") ? "mixcloud" : "soundcloud");
+const providerLabels = { mixcloud: "Mixcloud", soundcloud: "SoundCloud" };
+
+const setPlaybackTarget = (element, title, url, id, label = "Play") => {
+  element.dataset.playUrl = url;
+  element.dataset.trackId = id;
+  element.dataset.trackTitle = title;
+  element.dataset.defaultLabel = label;
+  element.setAttribute("aria-label", `${label} ${title}`);
+};
+
+const renderSets = () => {
+  const mount = document.querySelector("[data-sets]");
+  if (!mount) return;
+
+  const fragment = document.createDocumentFragment();
+
+  SITE_CONTENT.sets.forEach((set, index) => {
+    if (!isKnownUrl(set.url)) return;
+    const id = `set-${index + 1}`;
+    const fullTitle = `${set.artist} \u2014 ${set.title}`;
+
+    const card = document.createElement("article");
+    card.className = "set-card reveal";
+
+    const artwork = document.createElement("button");
+    artwork.type = "button";
+    artwork.className = "set-artwork";
+    setPlaybackTarget(artwork, fullTitle, set.url, id);
+    artwork.append(createImage(set.artwork, `${set.artist} portrait`));
+
+    const meta = document.createElement("div");
+    meta.className = "set-meta";
+    const artist = document.createElement("h3");
+    artist.textContent = set.artist;
+    const title = document.createElement("p");
+    title.textContent = set.title;
+    const source = document.createElement("p");
+    source.className = "set-source";
+    source.textContent = providerLabels[playbackProvider(set.url)];
+    meta.append(artist, title, source);
+
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "set-play";
+    play.textContent = "\u25B6";
+    play.dataset.iconOnly = "true";
+    setPlaybackTarget(play, fullTitle, set.url, id);
+
+    card.append(artwork, meta, play);
+    fragment.append(card);
+  });
+
+  mount.append(fragment);
+};
+
+const setupPlayer = () => {
+  const shell = document.querySelector("[data-player]");
+  if (!shell) return;
+  document.body.append(shell);
+
+  const title = document.querySelector("[data-player-title]");
+  const currentTime = document.querySelector("[data-player-current]");
+  const durationTime = document.querySelector("[data-player-duration]");
+  const progress = document.querySelector("[data-player-progress]");
+  const source = document.querySelector("[data-player-source]");
+  const artwork = document.querySelector("[data-player-artwork]");
+  const toggle = document.querySelector("[data-player-toggle]");
+  const closeButton = document.querySelector("[data-player-close]");
+  const state = { currentTrack: null, duration: 0, isPlaying: false, position: 0, provider: null, timer: null };
+
+  const formatTime = (milliseconds) => {
+    const seconds = Math.max(0, Math.floor((milliseconds || 0) / 1000));
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  };
+
+  const updateTrackButtons = () => {
+    document.querySelectorAll(".set-play[data-track-id]").forEach((button) => {
+      const active = state.currentTrack?.id === button.dataset.trackId;
+      const iconOnly = button.dataset.iconOnly === "true";
+      button.classList.toggle("is-playing", active && state.isPlaying);
+      button.setAttribute("aria-pressed", String(active && state.isPlaying));
+      button.textContent = iconOnly ? (active && state.isPlaying ? "❚❚" : "▶") : (active && state.isPlaying ? "Playing" : button.dataset.defaultLabel);
+    });
+  };
+
+  const updateUi = () => {
+    const ratio = state.duration ? Math.min(state.position / state.duration, 1) : 0;
+    title.textContent = state.currentTrack?.title || "";
+    artwork.src = state.currentTrack?.artwork || "";
+    currentTime.textContent = formatTime(state.position);
+    durationTime.textContent = formatTime(state.duration);
+    source.href = state.currentTrack?.url || "https://soundcloud.com/ombu-collective";
+    source.textContent = `via ${providerLabels[state.provider] || providerLabels.soundcloud}`;
+    progress.style.setProperty("--progress", String(ratio));
+    progress.setAttribute("aria-valuemax", String(Math.round(state.duration)));
+    progress.setAttribute("aria-valuenow", String(Math.round(state.position)));
+    progress.setAttribute("aria-valuetext", `${formatTime(state.position)} of ${formatTime(state.duration)}`);
+    toggle.textContent = state.isPlaying ? "❚❚" : "▶";
+    toggle.setAttribute("aria-label", state.isPlaying ? "Pause current set" : "Play current set");
+    toggle.setAttribute("aria-pressed", String(state.isPlaying));
+    updateTrackButtons();
+  };
+
+  const activePlayer = () => players[state.provider];
+  const isReady = () => Boolean(activePlayer()?.isReady());
+
+  const refreshProgress = () => {
+    if (!isReady()) return;
+    activePlayer().getProgress((position, duration) => {
+      state.position = position;
+      state.duration = duration;
+      updateUi();
+    });
+  };
+
+  const stopProgressTimer = () => {
+    if (state.timer) window.clearInterval(state.timer);
+    state.timer = null;
+  };
+
+  const startProgressTimer = () => {
+    stopProgressTimer();
+    refreshProgress();
+    state.timer = window.setInterval(refreshProgress, 250);
+  };
+
+  // Widget events only count while their provider is the one in the player bar.
+  const playbackEvents = (provider) => {
+    const forProvider = (handler) => () => {
+      if (state.provider === provider) handler();
+    };
+    return {
+      play: forProvider(() => {
+        state.isPlaying = true;
+        startProgressTimer();
+        updateUi();
+      }),
+      pause: forProvider(() => {
+        state.isPlaying = false;
+        stopProgressTimer();
+        refreshProgress();
+        updateUi();
+      }),
+      finish: forProvider(() => {
+        state.isPlaying = false;
+        state.position = state.duration;
+        stopProgressTimer();
+        updateUi();
+      })
+    };
+  };
+
+  const createSoundCloudPlayer = (iframe, events) => {
+    const soundCloud = window["SC"];
+    if (!soundCloud?.Widget || !iframe) return null;
+    const options = { auto_play: true, hide_related: true, show_comments: false, show_reposts: false, visual: false };
+    const player = { pendingUrl: null, ready: false, widget: null };
+
+    const bindWidgetEvents = () => {
+      player.widget.bind(soundCloud.Widget.Events.READY, () => {
+        player.ready = true;
+        if (player.pendingUrl) player.widget.load(player.pendingUrl, options);
+      });
+      player.widget.bind(soundCloud.Widget.Events.PLAY, events.play);
+      player.widget.bind(soundCloud.Widget.Events.PAUSE, events.pause);
+      player.widget.bind(soundCloud.Widget.Events.FINISH, events.finish);
+    };
+
+    return {
+      isReady: () => player.ready,
+      load: (url) => {
+        player.pendingUrl = url;
+        if (player.ready) {
+          player.widget.load(url, options);
+          return;
+        }
+        if (iframe.src) return;
+        iframe.addEventListener("load", () => {
+          player.widget = soundCloud.Widget(iframe);
+          bindWidgetEvents();
+        }, { once: true });
+        iframe.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=true&hide_related=true&show_comments=false&show_reposts=false&visual=false`;
+      },
+      getProgress: (callback) => {
+        player.widget.getPosition((position) => {
+          player.widget.getDuration((duration) => callback(position, duration));
+        });
+      },
+      toggle: () => {
+        player.widget.isPaused((isPaused) => {
+          if (isPaused) player.widget.play();
+          else player.widget.pause();
+        });
+      },
+      pause: () => {
+        if (player.ready) player.widget.pause();
+      },
+      seekTo: (milliseconds) => player.widget.seekTo(milliseconds)
+    };
+  };
+
+  // Mixcloud reports time in seconds; the player bar works in milliseconds.
+  const createMixcloudPlayer = (iframe, events) => {
+    const mixcloud = window["Mixcloud"];
+    if (!mixcloud?.PlayerWidget || !iframe) return null;
+    const player = { pendingKey: null, ready: false, widget: null };
+    const feedKey = (url) => new URL(url).pathname;
+
+    return {
+      isReady: () => player.ready,
+      load: (url) => {
+        const key = feedKey(url);
+        const isLoaded = player.pendingKey === key;
+        player.pendingKey = key;
+        if (player.ready) {
+          // Mixcloud ignores load() for the mix already in the widget, so restart it instead.
+          if (isLoaded) player.widget.play().then(() => player.widget.seek(0));
+          else player.widget.load(key, true);
+          return;
+        }
+        if (iframe.src) return;
+        iframe.addEventListener("load", () => {
+          player.widget = mixcloud.PlayerWidget(iframe);
+          player.widget.ready.then(() => {
+            player.ready = true;
+            player.widget.events.play.on(events.play);
+            player.widget.events.pause.on(events.pause);
+            player.widget.events.ended.on(events.finish);
+            if (player.pendingKey !== key) player.widget.load(player.pendingKey, true);
+          });
+        }, { once: true });
+        iframe.src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&hide_artwork=1&autoplay=1&feed=${encodeURIComponent(key)}`;
+      },
+      getProgress: (callback) => {
+        Promise.all([player.widget.getPosition(), player.widget.getDuration()])
+          .then(([position, duration]) => callback(position * 1000, duration * 1000));
+      },
+      toggle: () => player.widget.togglePlay(),
+      pause: () => {
+        if (player.ready) player.widget.pause();
+      },
+      seekTo: (milliseconds) => player.widget.seek(milliseconds / 1000)
+    };
+  };
+
+  const players = {
+    soundcloud: createSoundCloudPlayer(document.querySelector("[data-player-frame='soundcloud'] iframe"), playbackEvents("soundcloud")),
+    mixcloud: createMixcloudPlayer(document.querySelector("[data-player-frame='mixcloud'] iframe"), playbackEvents("mixcloud"))
+  };
+
+  const showPlayer = () => {
+    shell.hidden = false;
+    document.body.classList.add("has-player");
+  };
+
+  const loadTrack = (track) => {
+    const provider = playbackProvider(track.url);
+    if (state.provider && state.provider !== provider) activePlayer()?.pause();
+    stopProgressTimer();
+    state.currentTrack = track;
+    state.provider = provider;
+    state.duration = 0;
+    state.position = 0;
+    state.isPlaying = false;
+    showPlayer();
+    updateUi();
+    activePlayer()?.load(track.url);
+  };
+
+  const seekTo = (ratio) => {
+    if (!isReady() || !state.duration) return;
+    state.position = Math.round(Math.min(Math.max(ratio, 0), 1) * state.duration);
+    activePlayer().seekTo(state.position);
+    updateUi();
+  };
+
+  const togglePlayback = () => {
+    if (!state.currentTrack || !isReady()) return;
+    activePlayer().toggle();
+  };
+
+  toggle.addEventListener("click", togglePlayback);
+  closeButton.addEventListener("click", () => {
+    activePlayer()?.pause();
+    shell.hidden = true;
+    document.body.classList.remove("has-player");
+  });
+  progress.addEventListener("click", (event) => {
+    const rect = progress.getBoundingClientRect();
+    seekTo((event.clientX - rect.left) / rect.width);
+  });
+  progress.addEventListener("keydown", (event) => {
+    if (!state.duration) return;
+    const step = 5000;
+    if (event.key === "ArrowLeft") seekTo((state.position - step) / state.duration);
+    else if (event.key === "ArrowRight") seekTo((state.position + step) / state.duration);
+    else if (event.key === "Home") seekTo(0);
+    else if (event.key === "End") seekTo(1);
+    else return;
+    event.preventDefault();
+  });
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-play-url]");
+    if (!button) return;
+    const releaseArtwork = button.closest(".set-card")?.querySelector("img");
+    const track = {
+      id: button.dataset.trackId,
+      title: button.dataset.trackTitle,
+      url: button.dataset.playUrl,
+      artwork: releaseArtwork?.currentSrc || releaseArtwork?.src || ""
+    };
+    if (state.currentTrack?.id === track.id && isReady()) {
+      togglePlayback();
+      showPlayer();
+      return;
+    }
+    loadTrack(track);
+  });
+};
+
 const initReveal = () => {
   const elements = document.querySelectorAll(".reveal");
 
@@ -255,9 +603,11 @@ const initNavigation = () => {
 document.addEventListener("DOMContentLoaded", () => {
   renderAbout();
   renderArtists();
+  renderSets();
   renderMedia();
   renderSocialLinks();
   renderContact();
   initReveal();
   initNavigation();
+  setupPlayer();
 });
