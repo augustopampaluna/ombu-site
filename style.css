@@ -1049,6 +1049,40 @@ body.has-player {
   padding-bottom: 62px;
 }
 
+/* Touch screens: show the provider's own widget so the tap reaches it */
+.player-shell.is-embedded .player-toggle,
+.player-shell.is-embedded .player-timing,
+.player-shell.is-embedded .player-progress {
+  display: none;
+}
+
+.player-shell.is-embedded .player-ui {
+  grid-template-areas: "artwork meta source close";
+  grid-template-columns: 2.1rem minmax(0, 1fr) auto auto;
+}
+
+.player-shell.is-embedded .player-frame.is-active {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.player-shell.is-embedded .player-frame.is-active iframe {
+  width: 100%;
+  height: 120px;
+}
+
+.player-shell.is-embedded .player-frame[data-player-frame="mixcloud"].is-active iframe {
+  height: 60px;
+}
+
+body.has-player:has(.player-shell.is-embedded) {
+  padding-bottom: 200px;
+}
+
 @media (max-width: 900px) {
   .set-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
