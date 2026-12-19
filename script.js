@@ -17,27 +17,27 @@ const SITE_CONTENT = {
       bio: "From psytrance roots to fast, hypnotic and groovy techno at 138\u2013145 BPM, fusing hard groove and tribal influences with dark, organic textures.",
       photo: "assets/artists/aldania.jpg",
       links: {
-        instagram: "",
+        instagram: "https://www.instagram.com/aldania.vc/",
         soundcloud: "https://soundcloud.com/aldania-vc"
       }
     },
     {
       name: "ANGLE",
       setup: "Live hardware",
-      bio: "Live hardware sets that blend the raw energy of hardgroove with Detroit techno, shaped in the Buenos Aires underground.",
+      bio: "Live hardware sets that blend the raw energy of hardgroove with Detroit techno, seeking a closer connection between human and machine.",
       photo: "assets/artists/angle.jpg",
       links: {
-        instagram: "",
+        instagram: "https://www.instagram.com/2the_angle/",
         soundcloud: "https://soundcloud.com/2the_angle"
       }
     },
     {
       name: "BORIS",
       setup: "Eurorack modular",
-      bio: "From C\u00f3rdoba, Argentina. Found his sound in Amsterdam through Eurorack modular synthesis: raw, energetic and delirious techno.",
+      bio: "Raw, energetic and delirious techno, built live on a Eurorack modular system and shaped by improvisation.",
       photo: "assets/artists/boris.jpg",
       links: {
-        instagram: "",
+        instagram: "https://www.instagram.com/cugatboris.tattoo/",
         soundcloud: "https://soundcloud.com/boris-cugat"
       }
     }
