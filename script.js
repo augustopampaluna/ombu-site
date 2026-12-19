@@ -83,12 +83,10 @@ const createExternalLink = (label, value, className = "") => {
 
   if (className === "listen-link") {
     const name = document.createElement("span");
-    const status = document.createElement("span");
     name.textContent = label;
-    status.textContent = hasUrl ? "Open" : "[TBD]";
-    element.append(name, status);
+    element.append(name);
   } else {
-    element.textContent = hasUrl ? label : `${label} [TBD]`;
+    element.textContent = label;
   }
 
   if (hasUrl) {
