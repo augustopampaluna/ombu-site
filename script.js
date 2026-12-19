@@ -2,9 +2,9 @@ const SITE_CONTENT = {
   aboutBio: "[TBD \u2014 OMBU COLLECTIVE BIO]",
   artists: [
     {
-      name: "[ARTIST 01]",
+      name: "AGOSTO",
       bio: "[TBD \u2014 SHORT BIO]",
-      photo: "assets/artists/artist-01.jpg",
+      photo: "assets/artists/agosto.jpg",
       links: {
         instagram: "[TBD]",
         soundcloud: "[TBD]",
@@ -12,9 +12,9 @@ const SITE_CONTENT = {
       }
     },
     {
-      name: "[ARTIST 02]",
+      name: "ALDI",
       bio: "[TBD \u2014 SHORT BIO]",
-      photo: "assets/artists/artist-02.jpg",
+      photo: "assets/artists/aldi.jpg",
       links: {
         instagram: "[TBD]",
         soundcloud: "[TBD]",
@@ -22,9 +22,9 @@ const SITE_CONTENT = {
       }
     },
     {
-      name: "[ARTIST 03]",
+      name: "ANGEL",
       bio: "[TBD \u2014 SHORT BIO]",
-      photo: "assets/artists/artist-03.jpg",
+      photo: "assets/artists/angel.jpg",
       links: {
         instagram: "[TBD]",
         soundcloud: "[TBD]",
@@ -32,9 +32,9 @@ const SITE_CONTENT = {
       }
     },
     {
-      name: "[ARTIST 04]",
+      name: "BORIS",
       bio: "[TBD \u2014 SHORT BIO]",
-      photo: "assets/artists/artist-04.jpg",
+      photo: "assets/artists/boris.jpg",
       links: {
         instagram: "[TBD]",
         soundcloud: "[TBD]",
@@ -130,7 +130,7 @@ const renderArtists = () => {
     const media = document.createElement("div");
     media.className = "artist-media";
     media.dataset.label = `Artist ${String(index + 1).padStart(2, "0")}`;
-    media.append(createImage(artist.photo, `${artist.name} portrait placeholder`));
+    media.append(createImage(artist.photo, `${artist.name} portrait`));
 
     const title = document.createElement("h3");
     title.textContent = artist.name;
@@ -161,7 +161,7 @@ const renderMedia = () => {
     const figure = document.createElement("figure");
     figure.className = "media-item reveal";
     figure.dataset.label = `Photo ${String(index + 1).padStart(2, "0")}`;
-    figure.append(createImage(src, `OMBU Collective media placeholder ${index + 1}`));
+    figure.append(createImage(src, `OMBU Collective photobooth portrait ${index + 1}`));
     fragment.append(figure);
   });
 

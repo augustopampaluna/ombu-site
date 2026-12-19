@@ -47,15 +47,14 @@ python -m http.server 8000
 
 Place final assets in these locations:
 
-- Logo SVG: `assets/logo/ombu-logo.svg`
-- Artist photos: `assets/artists/artist-01.jpg` through `assets/artists/artist-04.jpg`
-- Media photos: `assets/photos/photo-01.jpg` through `assets/photos/photo-08.jpg`
-- Favicon: `assets/icons/favicon.svg`
-- OpenGraph image: `assets/og-image.jpg`
+- Logo SVG: `assets/logo/ombu-logo-white.svg` (dark backgrounds) and `assets/logo/ombu-logo-black.svg` (light backgrounds). Masters: Drive > OMBU > IMAGENES > Editable logo.
+- Artist photos (4:5, 1000x1250): `assets/artists/agosto.jpg`, `aldi.jpg`, `angel.jpg`, `boris.jpg`. Source: Drive > IMAGENES > Photobooth.
+- Media photos: `assets/photos/photo-01.jpg` through `photo-08.jpg` (photobooth frames, temporary until live photos exist).
+- Textures (WebP): `assets/textures/` — hero desktop/mobile, about and contact backgrounds. Source: Drive > IMAGENES > preseleccion iscan.
+- Icons: `assets/icons/favicon.svg`, `icon-32.png`, `icon-512.png`, `apple-touch-icon.png`
+- OpenGraph image (1200x630): `assets/og-image.jpg`
 
-The current page works without the image files. Missing artist and media images fall back to built-in visual placeholders.
-
-The visible OMBU mark is a typographic placeholder based on the `OM / BU` direction. Replace it with the final SVG logo when it exists.
+Missing artist and media images fall back to built-in visual placeholders.
 
 ## Content editing
 
