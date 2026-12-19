@@ -47,25 +47,25 @@ const SITE_CONTENT = {
       artist: "AGOSTO",
       title: "RT002 - Raw Techno DJ Set",
       url: "https://www.mixcloud.com/agostosound/rt002-raw-techno-dj-set/",
-      artwork: "assets/artists/agosto.jpg"
+      artwork: "assets/sets/agosto-rt002.jpg"
     },
     {
       artist: "ALDANIA",
       title: "Techstratosferico",
       url: "https://soundcloud.com/aldania-vc/techstratosferico",
-      artwork: "assets/artists/aldania.jpg"
+      artwork: ""
     },
     {
       artist: "ANGLE",
       title: "Live Set 1",
       url: "https://soundcloud.com/2the_angle/live-set-1",
-      artwork: "assets/artists/angle.jpg"
+      artwork: ""
     },
     {
       artist: "BORIS",
       title: "Set Uno",
       url: "https://soundcloud.com/boris-cugat/set-uno",
-      artwork: "assets/artists/boris.jpg"
+      artwork: ""
     }
   ],
   media: [
@@ -244,6 +244,27 @@ const setPlaybackTarget = (element, title, url, id, label = "Play") => {
   element.setAttribute("aria-label", `${label} ${title}`);
 };
 
+const SET_ARTWORK_FALLBACK = "assets/textures/texture-perforated.webp";
+
+// Uses the artwork uploaded with the set on SoundCloud or Mixcloud.
+const loadRemoteArtwork = async (url, image) => {
+  try {
+    if (playbackProvider(url) === "mixcloud") {
+      const key = new URL(url).pathname;
+      const response = await fetch(`https://api.mixcloud.com${key}`);
+      const data = await response.json();
+      const src = data.pictures?.extra_large || data.pictures?.large;
+      if (src) image.src = src;
+      return;
+    }
+    const response = await fetch(`https://soundcloud.com/oembed?format=json&url=${encodeURIComponent(url)}`);
+    const data = await response.json();
+    if (data.thumbnail_url) image.src = data.thumbnail_url.replace(/-t\d+x\d+\./, "-t500x500.");
+  } catch {
+    // Keep the fallback image.
+  }
+};
+
 const renderSets = () => {
   const mount = document.querySelector("[data-sets]");
   if (!mount) return;
@@ -262,7 +283,9 @@ const renderSets = () => {
     artwork.type = "button";
     artwork.className = "set-artwork";
     setPlaybackTarget(artwork, fullTitle, set.url, id);
-    artwork.append(createImage(set.artwork, `${set.artist} portrait`));
+    const cover = createImage(set.artwork || SET_ARTWORK_FALLBACK, `${set.artist} \u2014 ${set.title} artwork`);
+    artwork.append(cover);
+    if (!set.artwork) loadRemoteArtwork(set.url, cover);
 
     const meta = document.createElement("div");
     meta.className = "set-meta";
