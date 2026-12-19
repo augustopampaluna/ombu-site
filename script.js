@@ -507,6 +507,17 @@ const setupPlayer = () => {
     mixcloud: createMixcloudPlayer(document.querySelector("[data-player-frame='mixcloud'] iframe"), playbackEvents("mixcloud"))
   };
 
+  // Phones (iOS Safari above all) only start audio after a tap inside the widget itself,
+  // so on touch screens the provider's own player is shown in the bar instead of our controls.
+  const useEmbeddedWidget = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  if (useEmbeddedWidget) shell.classList.add("is-embedded");
+
+  const showActiveFrame = (provider) => {
+    shell.querySelectorAll("[data-player-frame]").forEach((frame) => {
+      frame.classList.toggle("is-active", frame.dataset.playerFrame === provider);
+    });
+  };
+
   const showPlayer = () => {
     shell.hidden = false;
     document.body.classList.add("has-player");
@@ -521,6 +532,7 @@ const setupPlayer = () => {
     state.duration = 0;
     state.position = 0;
     state.isPlaying = false;
+    showActiveFrame(provider);
     showPlayer();
     updateUi();
     activePlayer()?.load(track.url);
